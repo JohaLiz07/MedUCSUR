@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Malla Interactiva - Medicina Humana</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      margin: 20px;
+    }
+    h1, h2 {
+      text-align: center;
+    }
+    .ciclo {
+      margin: 20px;
+      padding: 15px;
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+    .curso {
+      display: inline-block;
+      margin: 8px;
+      padding: 12px;
+      border-radius: 8px;
+      background-color: #cce5ff;
+      cursor: pointer;
+      min-width: 180px;
+      text-align: center;
+      transition: 0.3s;
+    }
+    .curso:hover {
+      background-color: #007bff;
+      color: white;
+    }
+    .bloqueado {
+      background-color: #e0e0e0 !important;
+      cursor: not-allowed;
+      color: #999;
+    }
+    .completado {
+      text-decoration: line-through;
+      background-color: #a1e6a1 !important;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <h1>Malla Interactiva - Medicina Humana</h1>
+
+  <!-- Aquí se insertarán dinámicamente los ciclos y cursos -->
+  <div id="malla-container"></div>
+
+  <script>
+    const cursosData = [
+      // Ciclos 1 al 13 + Electivos (por brevedad, añadiremos una versión resumida del contenido)
+      [
+  {
+    "nombre": "Química",
+    "prerrequisitos": [],
+    "ciclo": "Ciclo 1"
+  },
+  {
+    "nombre": "Matemática",
+    "prerrequisitos": [],
+    "ciclo": "Ciclo 1"
+  },
+  {
+    "nombre": "Lengua y oratoria",
+    "prerrequisitos": [],
+    "ciclo": "Ciclo 1"
+  },
+  {
+    "nombre": "Introducción a la medicina",
+    "prerrequisitos": [],
+    "ciclo": "Ciclo 1"
+  },
+  {
+    "nombre": "Desempeño universitario",
+    "prerrequisitos": [],
+    "ciclo": "Ciclo 1"
+  },
+  {
+    "nombre": "Biología celular y molecular",
+    "prerrequisitos": [],
+    "ciclo": "Ciclo 1"
+  },
+  {
+    "nombre": "Redacción general",
+    "prerrequisitos": [
+      "Lengua y oratoria"
+    ],
+    "ciclo": "Ciclo 2"
+  },
+  {
+    "nombre": "Realidad nacional",
+    "prerrequisitos": [
+      "Desempeño universitario"
+    ],
+    "ciclo": "Ciclo 2"
+  },
+  {
+    "nombre": "Morfofisiología 1",
+    "prerrequisitos": [
+      "Biología celular y molecular"
+    ],
+    "ciclo": "Ciclo 2"
+  },
+  {
+    "nombre": "Introducción a la investigación",
+    "prerrequisitos": [],
+    "ciclo": "Ciclo 2"
+  },
+  {
+    "nombre": "Bioquímica",
+    "prerrequisitos": [
+      "Química"
+    ],
+    "ciclo": "Ciclo 2"
+  },
+  {
+    "nombre": "Anatomía general",
+    "prerrequisitos": [
+      "Biología celular y molecular"
+    ],
+    "ciclo": "Ciclo 2"
+  },
+  {
+    "nombre": "Morfofisiología 2",
+    "prerrequisitos": [
+      "Anatomía general",
+      "Morfofisiología 1"
+    ],
+    "ciclo": "Ciclo 3"
+  },
+  {
+    "nombre": "Inmunología",
+    "prerrequisitos": [
+      "Morfofisiología 1"
+    ],
+    "ciclo": "Ciclo 3"
+  },
+  {
+    "nombre": "Genética médica",
+    "prerrequisitos": [
+      "Biología celular y molecular"
+    ],
+    "ciclo": "Ciclo 3"
+  },
+  {
+    "nombre": "Estadística general",
+    "prerrequisitos": [
+      "Matemática"
+    ],
+    "ciclo": "Ciclo 3"
+  },
+  {
+    "nombre": "Filosofía",
+    "prerrequisitos": [],
+    "ciclo": "Ciclo 3"
+  },
+  {
+    "nombre": "Educación ambiental",
+    "prerrequisitos": [],
+    "ciclo": "Ciclo 3"
+  },
+  {
+    "nombre": "Morfofisiología 3",
+    "prerrequisitos": [
+      "Anatomía general",
+      "Morfofisiología 1"
+    ],
+    "ciclo": "Ciclo 4"
+  },
+  {
+    "nombre": "Infectología básica",
+    "prerrequisitos": [
+      "Bioquímica",
+      "Morfofisiología 1"
+    ],
+    "ciclo": "Ciclo 4"
+  },
+  {
+    "nombre": "Fisiopatología 1",
+    "prerrequisitos": [
+      "Morfofisiología 2"
+    ],
+    "ciclo": "Ciclo 4"
+  },
+  {
+    "nombre": "Desarrollo y crecimiento",
+    "prerrequisitos": [
+      "Biología celular y molecular"
+    ],
+    "ciclo": "Ciclo 4"
+  },
+  {
+    "nombre": "Bioética",
+    "prerrequisitos": [
+      "Introducción a la medicina",
+      "Redacción general"
+    ],
+    "ciclo": "Ciclo 4"
+  },
+  {
+    "nombre": "Salud mental",
+    "prerrequisitos": [
+      "Filosofía"
+    ],
+    "ciclo": "Ciclo 5"
+  },
+  {
+    "nombre": "Morfofisiología 4",
+    "prerrequisitos": [
+      "Morfofisiología 3"
+    ],
+    "ciclo": "Ciclo 5"
+  },
+  {
+    "nombre": "Fundamentos de Medicina Intercultural",
+    "prerrequisitos": [
+      "Filosofía",
+      "Realidad nacional"
+    ],
+    "ciclo": "Ciclo 5"
+  },
+  {
+    "nombre": "Fisiopatología 2",
+    "prerrequisitos": [
+      "Fisiopatología 1"
+    ],
+    "ciclo": "Ciclo 5"
+  },
+  {
+    "nombre": "Bioestadística",
+    "prerrequisitos": [
+      "Estadística general"
+    ],
+    "ciclo": "Ciclo 5"
+  },
+  {
+    "nombre": "Semiología basada en simulación",
+    "prerrequisitos": [
+      "Morfofisiología 4",
+      "Fisiopatología 2"
+    ],
+    "ciclo": "Ciclo 6"
+  },
+  {
+    "nombre": "Semiología",
+    "prerrequisitos": [
+      "Morfofisiología 4",
+      "Fisiopatología 2"
+    ],
+    "ciclo": "Ciclo 6"
+  },
+  {
+    "nombre": "Farmacología",
+    "prerrequisitos": [
+      "Infectología básica"
+    ],
+    "ciclo": "Ciclo 6"
+  },
+  {
+    "nombre": "Apoyo al diagnóstico",
+    "prerrequisitos": [
+      "Morfofisiología 4"
+    ],
+    "ciclo": "Ciclo 6"
+  },
+  {
+    "nombre": "Anatomía patológica",
+    "prerrequisitos": [
+      "Fisiopatología 2"
+    ],
+    "ciclo": "Ciclo 6"
+  },
+  {
+    "nombre": "Seguridad del Paciente",
+    "prerrequisitos": [
+      "Bioética"
+    ],
+    "ciclo": "Ciclo 7"
+  },
+  {
+    "nombre": "Nutrición y prácticas saludables",
+    "prerrequisitos": [
+      "Farmacología"
+    ],
+    "ciclo": "Ciclo 7"
+  },
+  {
+    "nombre": "Metodología de la investigación",
+    "prerrequisitos": [
+      "Bioestadística"
+    ],
+    "ciclo": "Ciclo 7"
+  },
+  {
+    "nombre": "Medicina Interna 1",
+    "prerrequisitos": [
+      "Anatomía patológica",
+      "Semiología basada en simulación",
+      "Semiología"
+    ],
+    "ciclo": "Ciclo 7"
+  },
+  {
+    "nombre": "Epidemiología",
+    "prerrequisitos": [
+      "Bioestadística"
+    ],
+    "ciclo": "Ciclo 7"
+  },
+  {
+    "nombre": "Inglés Básico 2",
+    "prerrequisitos": [],
+    "ciclo": "Ciclo 7"
+  },
+  {
+    "nombre": "Salud pública",
+    "prerrequisitos": [
+      "Epidemiología"
+    ],
+    "ciclo": "Ciclo 8"
+  },
+  {
+    "nombre": "Medicina Interna 2",
+    "prerrequisitos": [
+      "Medicina Interna 1"
+    ],
+    "ciclo": "Ciclo 8"
+  },
+  {
+    "nombre": "Medicina Basada en Evidencia",
+    "prerrequisitos": [
+      "Epidemiología",
+      "Metodología de la investigación"
+    ],
+    "ciclo": "Ciclo 8"
+  },
+  {
+    "nombre": "Atención primaria de Salud",
+    "prerrequisitos": [
+      "Epidemiología"
+    ],
+    "ciclo": "Ciclo 8"
+  },
+  {
+    "nombre": "Inglés Básico 3",
+    "prerrequisitos": [
+      "Inglés Básico 2"
+    ],
+    "ciclo": "Ciclo 8"
+  },
+  {
+    "nombre": "Tesis 1",
+    "prerrequisitos": [
+      "Medicina Basada en Evidencia"
+    ],
+    "ciclo": "Ciclo 9"
+  },
+  {
+    "nombre": "Terapéutica",
+    "prerrequisitos": [
+      "Medicina Interna 2"
+    ],
+    "ciclo": "Ciclo 9"
+  },
+  {
+    "nombre": "Simulación clínica integrada",
+    "prerrequisitos": [
+      "Medicina Interna 2"
+    ],
+    "ciclo": "Ciclo 9"
+  },
+  {
+    "nombre": "Medicina Legal",
+    "prerrequisitos": [
+      "Bioética",
+      "Semiología",
+      "Semiología basada en simulación"
+    ],
+    "ciclo": "Ciclo 9"
+  },
+  {
+    "nombre": "Medicina Interna 3",
+    "prerrequisitos": [
+      "Medicina Interna 2"
+    ],
+    "ciclo": "Ciclo 9"
+  },
+  {
+    "nombre": "Inglés Intermedio 1",
+    "prerrequisitos": [
+      "Inglés Básico 3"
+    ],
+    "ciclo": "Ciclo 9"
+  },
+  {
+    "nombre": "Simulación Quirúrgica",
+    "prerrequisitos": [
+      "Medicina Interna 3",
+      "Simulación clínica integrada"
+    ],
+    "ciclo": "Ciclo 10"
+  },
+  {
+    "nombre": "Ecografía",
+    "prerrequisitos": [
+      "Apoyo al diagnóstico",
+      "Semiología"
+    ],
+    "ciclo": "Ciclo 10"
+  },
+  {
+    "nombre": "Cuidados Paliativos y Rehabilitación física",
+    "prerrequisitos": [
+      "Bioética",
+      "Terapéutica"
+    ],
+    "ciclo": "Ciclo 10"
+  },
+  {
+    "nombre": "Cirugía",
+    "prerrequisitos": [
+      "Medicina Interna 3",
+      "Simulación clínica integrada"
+    ],
+    "ciclo": "Ciclo 10"
+  },
+  {
+    "nombre": "Análisis de casos 1",
+    "prerrequisitos": [
+      "Medicina Interna 3",
+      "Simulación clínica integrada",
+      "Terapéutica"
+    ],
+    "ciclo": "Ciclo 10"
+  },
+  {
+    "nombre": "Inglés Intermedio 2",
+    "prerrequisitos": [
+      "Inglés Intermedio 1"
+    ],
+    "ciclo": "Ciclo 10"
+  },
+  {
+    "nombre": "Tesis 2",
+    "prerrequisitos": [
+      "Tesis 1"
+    ],
+    "ciclo": "Ciclo 11"
+  },
+  {
+    "nombre": "Simulación pediátrica",
+    "prerrequisitos": [
+      "Simulación clínica integrada",
+      "Medicina Interna 3"
+    ],
+    "ciclo": "Ciclo 11"
+  },
+  {
+    "nombre": "Simulación Gineco- Obstetra",
+    "prerrequisitos": [
+      "Cirugía",
+      "Simulación Quirúrgica"
+    ],
+    "ciclo": "Ciclo 11"
+  },
+  {
+    "nombre": "Pediatría",
+    "prerrequisitos": [
+      "Simulación clínica integrada",
+      "Cirugía"
+    ],
+    "ciclo": "Ciclo 11"
+  },
+  {
+    "nombre": "Ginecología y Obstetricia",
+    "prerrequisitos": [
+      "Cirugía",
+      "Simulación Quirúrgica"
+    ],
+    "ciclo": "Ciclo 11"
+  },
+  {
+    "nombre": "Inglés Avanzado 1",
+    "prerrequisitos": [
+      "Inglés Intermedio 2"
+    ],
+    "ciclo": "Ciclo 11"
+  },
+  {
+    "nombre": "Preinternado",
+    "prerrequisitos": [
+      "Ciclo 11"
+    ],
+    "ciclo": "Ciclo 12"
+  },
+  {
+    "nombre": "Informática Biomédica",
+    "prerrequisitos": [
+      "Atención primaria de Salud",
+      "Inglés Básico 3"
+    ],
+    "ciclo": "Ciclo 12"
+  },
+  {
+    "nombre": "Gerencia en Salud",
+    "prerrequisitos": [
+      "Atención primaria de Salud",
+      "Inglés Básico 3"
+    ],
+    "ciclo": "Ciclo 12"
+  },
+  {
+    "nombre": "Análisis de Casos 2",
+    "prerrequisitos": [
+      "Análisis de casos 1",
+      "Inglés Básico 3"
+    ],
+    "ciclo": "Ciclo 12"
+  },
+  {
+    "nombre": "Trabajo de Investigación",
+    "prerrequisitos": [
+      "Ciclo 12"
+    ],
+    "ciclo": "Ciclo 13"
+  },
+  {
+    "nombre": "Internado en Pediatría",
+    "prerrequisitos": [
+      "Ciclo 12"
+    ],
+    "ciclo": "Ciclo 13"
+  },
+  {
+    "nombre": "Internado en Medicina",
+    "prerrequisitos": [
+      "Ciclo 12"
+    ],
+    "ciclo": "Ciclo 13"
+  },
+  {
+    "nombre": "Internado en Cirugía",
+    "prerrequisitos": [
+      "Ciclo 12"
+    ],
+    "ciclo": "Ciclo 13"
+  },
+  {
+    "nombre": "Internado en Ginecología y obstetricia",
+    "prerrequisitos": [
+      "Ciclo 12"
+    ],
+    "ciclo": "Ciclo 13"
+  }
+]
+    ];
+
+    const container = document.getElementById('malla-container');
+    const completados = [];
+
+    const ciclosMap = {};
+
+    cursosData.forEach(({ nombre, prerrequisitos, ciclo }) => {
+      if (!ciclosMap[ciclo]) {
+        ciclosMap[ciclo] = [];
+      }
+      ciclosMap[ciclo].push({ nombre, prerrequisitos });
+    });
+
+    Object.keys(ciclosMap).forEach(ciclo => {
+      const div = document.createElement('div');
+      div.className = 'ciclo';
+      div.innerHTML = `<h2>${ciclo}</h2>`;
+      ciclosMap[ciclo].forEach(curso => {
+        const btn = document.createElement('div');
+        btn.className = 'curso';
+        btn.innerText = curso.nombre;
+        btn.setAttribute('data-nombre', curso.nombre);
+        if (curso.prerrequisitos.length > 0) {
+          btn.classList.add('bloqueado');
+          btn.setAttribute('data-prerrequisitos', curso.prerrequisitos.join(','));
+        }
+        div.appendChild(btn);
+      });
+      container.appendChild(div);
+    });
+
+    function verificarCursos() {
+      document.querySelectorAll('.curso').forEach(curso => {
+        const nombre = curso.getAttribute('data-nombre');
+        if (curso.classList.contains('completado')) return;
+
+        const prereq = curso.getAttribute('data-prerrequisitos');
+        if (!prereq) {
+          curso.classList.remove('bloqueado');
+        } else {
+          const requisitos = prereq.split(',').map(r => r.trim());
+          const cumplidos = requisitos.every(r => completados.includes(r));
+          if (cumplidos) {
+            curso.classList.remove('bloqueado');
+          } else {
+            curso.classList.add('bloqueado');
+          }
+        }
+      });
+    }
+
+    document.addEventListener('click', function(e) {
+      if (e.target.classList.contains('curso') && !e.target.classList.contains('bloqueado')) {
+        const nombre = e.target.getAttribute('data-nombre');
+        e.target.classList.toggle('completado');
+        if (e.target.classList.contains('completado')) {
+          completados.push(nombre);
+        } else {
+          const index = completados.indexOf(nombre);
+          if (index > -1) completados.splice(index, 1);
+        }
+        verificarCursos();
+      }
+    });
+
+    verificarCursos();
+  </script>
+</body>
+</html>
